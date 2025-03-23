@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.bak
+*.mdf
+*.ldf
+*.pfx
+*.user
+.vs/
+bin/
+obj/
+node_modules/
+.dart_tool/
+build/

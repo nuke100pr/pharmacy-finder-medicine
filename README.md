@@ -2,9 +2,22 @@
 
 Find a participating pharmacy that recently reported a medicine in stock. Ask the pharmacy to confirm before travelling. Behind that search, pharmacy teams track batches, expiry dates, deliveries and corrections across web and mobile devices.
 
-**Project status** — Design milestone. No live pharmacy listings, patient records, medicine sales or reservation service. Examples use fictional products and businesses. The platform will offer stock information only, without medical advice or automatic substitutions.
+**Project status** — Design and first SQL Server module complete. The ASP.NET Core API, Angular clients, Flutter app, SOAP adapter and public deployment are planned. No live pharmacy listings, patient records, medicine sales or reservation service. Examples use fictional products and businesses. The platform will offer stock information only, without medical advice or automatic substitutions.
 
 [Requirements](docs/requirements.md) · [Architecture](docs/architecture.md) · [Technology choices](docs/stack.md) · [Database](docs/database.md) · [Repository layout](docs/layout.md) · [Roadmap](docs/roadmap.md)
+
+## Run the first module
+
+Follow the [SQL Server quickstart](database/README.md) to start an isolated developer instance. Run `database/tests/run.sh` to apply the migrations to a fresh database and exercise the stock workflow. The test uses fictional records only.
+
+| Implemented component | What to inspect |
+| --- | --- |
+| [Shared SQL Server schema](database/migrations/001_inventory.sql) | Tenant keys, catalogue identity, supplier references, batches and audit records |
+| [Stock movement procedure](database/migrations/002_apply.sql) | Authorisation checks, UUID retries, transaction rollback and rowversion conflicts |
+| [Medicine finder query](database/migrations/003_finder.sql) | Public field selection, price visibility, expiry and confirmation age |
+| [Integration tests](database/tests/) | Fictional fixtures, competing writers and reconciliation |
+
+**Verified on SQL Server 2022 Developer Edition.** Two sessions tried to remove four packs from the same five-pack snapshot. One succeeded, one received a conflict and the remaining balance reconciled to one. This is a database result. The web and device journeys below describe the planned product.
 
 ## Why stock counts can mislead
 

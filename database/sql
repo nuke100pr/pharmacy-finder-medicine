@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Local developer container only. Keep the password off the sqlcmd argument list.
+set -eu
+exec docker exec -i "${SQL_CONTAINER:-shelfcheck-test}" sh -c '
+  export SQLCMDPASSWORD="$MSSQL_SA_PASSWORD"
+  exec /opt/mssql-tools18/bin/sqlcmd -S tcp:127.0.0.1,1433 -U sa -C -I -b "$@"
+' sqlcmd "$@"
