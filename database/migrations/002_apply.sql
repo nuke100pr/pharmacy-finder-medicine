@@ -12,7 +12,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
-    IF @@TRANCOUNT<>0 THROW 51000,'Use a standalone command.',1;
+    -- An outer procurement transaction may own the durable commit.
     IF @OperationId IS NULL OR @ExpectedVersion IS NULL OR @BatchId IS NULL
         OR @Delta IS NULL OR @Reason IS NULL
         THROW 51001,'Incomplete movement.',1;

@@ -12,3 +12,7 @@ obj/
 node_modules/
 .dart_tool/
 build/
+web/node_modules
+web/out/
+backend/wwwroot/
+**/__pycache__/

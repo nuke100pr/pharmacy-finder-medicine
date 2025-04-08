@@ -1,0 +1,5 @@
+{
+ "compilerOptions":{"target":"ES2022","module":"ES2022","moduleResolution":"bundler","experimentalDecorators":true,"useDefineForClassFields":false,"strict":true,"skipLibCheck":true,"outDir":"out","rootDir":"src"},
+ "angularCompilerOptions":{"strictTemplates":true},
+ "include":["src/**/*.ts"]
+}

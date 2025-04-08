@@ -1,0 +1,29 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "ngc -p tsconfig.json && node build.mjs",
+    "format": "prettier --write src/*"
+  },
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@angular/common": "^20.3.36",
+    "@angular/compiler": "^20.3.36",
+    "@angular/core": "^20.3.36",
+    "@angular/forms": "^20.3.36",
+    "@angular/platform-browser": "^20.3.36",
+    "@angular/router": "^20.3.36",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.9.1",
+    "typescript": "5.9",
+    "zone.js": "^0.15.1"
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "^20.3.36"
+  },
+  "private": true
+}
