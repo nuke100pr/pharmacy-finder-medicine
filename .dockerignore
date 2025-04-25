@@ -1,0 +1,9 @@
+**
+!web/
+!web/src/
+!web/src/**
+!web/*.json
+!web/build.mjs
+!backend/
+!backend/*.cs
+!backend/*.csproj

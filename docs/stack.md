@@ -1,5 +1,7 @@
 # Technology choices and skills map
 
+> Original design and acceptance targets. See the [implementation guide](../README.md) for current behaviour, verification and release limits.
+
 Target .NET 10 LTS, EF Core 10 and SQL Server 2022. Use a supported Angular release with its compatible Node LTS and TypeScript toolchain. Pin the Flutter stable SDK and dependencies when scaffolding the mobile client. Version choices for clients remain proposals until their builds are verified.
 
 | Skill | Engineering decision | Evidence required before claiming experience |

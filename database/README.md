@@ -54,14 +54,14 @@ The fixture changes the counts throughout its assertions. Its final receipt inva
 
 ## Contracts and limits
 
-- [001](migrations/001_inventory.sql) creates tables, indexes and integrity checks. Apply it once. The user table holds identity references only. Authentication is a later module.
-- [002](migrations/002_apply.sql) defines ApplyMovement. Call it without an ambient transaction. Set tenant and actor from a verified membership in the API. The procedure checks active membership, but it cannot authenticate callers who have arbitrary SQL access. Do not expose it directly to browsers or devices.
+- [001](migrations/001_inventory.sql) creates tables, indexes and integrity checks. Apply it once. Migration 004 adds authentication, sessions and enterprise workflows.
+- [002](migrations/002_apply.sql) defines ApplyMovement. It can run alone or inside the delivery transaction. A failed movement rolls back its enclosing transaction. Set tenant and actor from a verified membership in the API. The procedure checks active membership, but it cannot authenticate callers who have arbitrary SQL access. Do not expose it directly to browsers or devices.
 - [003](migrations/003_finder.sql) returns public fields only. Supply the demo bit from trusted configuration and isolate production from fixtures. The caller must validate Windows timezone identifiers on registration. The query uses a 24-hour window and a local inclusive expiry date. A zero claim requires recent verification of every unexpired batch.
 - The application principal should receive execute access to approved commands and read access only to scoped projections. Direct writes to batch, receipt and journal tables bypass the procedure. The test administrator intentionally has wider access to create fixtures and simulate time passing.
 - The record of a successful operation includes the original version and movement. Later retries return that historical outcome. A fresh read is required for the current balance. SQL rowversion is an opaque binary token, never a timestamp.
 - Corrections, receipts and withdrawals clear the old physical verification. A separate Verify command with zero delta sets the confirmation timestamp. The UI must make that distinction explicit.
 
-| SQL error | API mapping for the next module |
+| SQL error | API mapping |
 | --- | --- |
 | 51000 | Programming error, transaction ownership violation |
 | 51001 | 400 incomplete command |

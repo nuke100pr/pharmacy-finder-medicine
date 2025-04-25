@@ -16,3 +16,4 @@ web/node_modules
 web/out/
 backend/wwwroot/
 **/__pycache__/
+.venv/

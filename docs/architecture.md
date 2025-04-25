@@ -1,5 +1,7 @@
 # Architecture and request flow
 
+> Original design and acceptance targets. See the [implementation guide](../README.md) for current behaviour, verification and release limits.
+
 ## Deployment boundary
 
 Serve the public finder and authenticated Angular routes on one HTTPS origin with ASP.NET Core. Flutter uses the same versioned REST API. One deployment contains feature modules, a hosted worker and an EF Core SQL Server context per request or background job. Modules exchange typed application commands. The SOAP adapter is the only component that understands supplier-specific envelopes.

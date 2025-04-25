@@ -1,5 +1,7 @@
 # Repository layout
 
+> Original design and acceptance targets. See the [implementation guide](../README.md) for current behaviour, verification and release limits.
+
 One repository keeps changes to the mobile command, HTTP model and SQL constraints reviewable together. This is a target map. Add buildable modules as each milestone lands.
 
 ```text

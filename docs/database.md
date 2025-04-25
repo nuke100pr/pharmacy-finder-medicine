@@ -1,5 +1,7 @@
 # SQL Server database design
 
+> Original design and acceptance targets. See the [implementation guide](../README.md) for current behaviour, verification and release limits.
+
 ## Ownership model
 
 Use one database initially. Every private child references a parent through a key containing TenantId. Global identity and catalogue records are shared. A tenant is a pharmacy or clinic. Membership connects one user to one tenant and a role. A platform administrator is a separate authority and receives no implied membership.

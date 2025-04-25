@@ -1,5 +1,7 @@
 # Implementation roadmap and pilot gates
 
+> Original design and acceptance targets. See the [implementation guide](../README.md) for current behaviour, verification and release limits.
+
 Each module adds a reproducible test or user journey. Keep the previous release runnable. Publish setup, pinned dependencies and measured results with the code that produces them.
 
 ## Stage 1 · Web MVP

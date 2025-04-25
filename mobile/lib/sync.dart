@@ -91,11 +91,15 @@ class Queue {
   }
 
   Future<void> discard(StockRow c) => vault.delete(key: key(c));
-  Future<void> flush() async {
+  Future<void> flush({Future<void> Function(StockRow)? send}) async {
     for (final c in await pending()) {
       if (c.containsKey('review')) continue;
       try {
-        await request(token, 'sync/stock-movements', c);
+        if (send == null) {
+          await request(token, 'sync/stock-movements', c);
+        } else {
+          await send(c);
+        }
         await discard(c);
       } on Failure catch (e) {
         if (![400, 404, 409, 422].contains(e.code)) rethrow;

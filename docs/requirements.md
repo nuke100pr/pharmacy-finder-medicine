@@ -1,5 +1,7 @@
 # Software requirements and acceptance criteria
 
+> Original design and acceptance targets. See the [implementation guide](../README.md) for current behaviour, verification and release limits.
+
 ## Scope
 
 The first release serves one region per deployment. A tenant represents one independently managed pharmacy or clinic. A user may belong to several tenants and must choose an active membership. A product is a specific manufacturer, marketed name, ingredient, strength, dosage form and pack size. Inventory quantities count whole packs. Different strengths and pack sizes are separate catalogue entries.
